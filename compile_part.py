@@ -5,12 +5,19 @@ import datetime
 from pathlib import Path
 
 from pytex.src import PytexTools
+from pytex.src.tracked_file import TrackedFile
 from pytex.src.run_me import RunMe
+from pytex.src.options import Options
+from pytex.src.utilities_b import wait_modified
+from pytex.src.utilities import ColorOutput
 from pytex.src.utilities import read_json_file
+from pytex.src.utilities import ciao
 import commons
 import plugins_agreg
 
 from commons import has_to_be_printed
+
+_ = ciao
 
 
 def print_future_reference(future_reference):
@@ -19,6 +26,19 @@ def print_future_reference(future_reference):
         if "front_back_matter" in filename:
             return
     future_reference.output()
+
+
+def build_tracked_filepaths(ok_filenames:list[str])->list[TrackedFile]:
+    filepaths:list[Path] = []
+    for filename in ok_filenames:
+        f_path = Path(f"./tex/frido/{filename}.tex").resolve()
+        r_path = Path(f"./tex/research/{filename}.tex").resolve()
+        if f_path.is_file():
+            filepaths.append(f_path)
+        if r_path.is_file():
+            filepaths.append(r_path)
+    return [TrackedFile(fp) for fp in filepaths]
+
 
 
 config = read_json_file(sys.argv[1])
@@ -105,9 +125,11 @@ if is_giulietta:
 
 myRequest.ok_filenames_list = ["e_mazhe"]
 
-ok_filenames = config.get("tex_files", [])
+ok_filenames:list[str] = config.get("tex_files", [])
 ok_filenames.append("157_thematique")
 ok_filenames.append("134_choses_finales")
+
+tracked_files = build_tracked_filepaths(ok_filenames)
 
 myRequest.ok_filenames_list = ok_filenames
 
@@ -115,4 +137,13 @@ myRequest.new_output_filename = f"0-{pdf_title}.pdf"
 myRequest.has_to_be_printed = has_to_be_printed
 myRequest.print_future_reference = print_future_reference
 
-RunMe(myRequest)
+
+
+while True:
+    with ColorOutput("green"):
+        print("------------------ en attente pour une modification -------------------")
+    wait_modified(tracked_files)
+    with ColorOutput("green"):
+        print("------------------ go c'est parti -------------------")
+    RunMe(myRequest)
+    Options.reset()
