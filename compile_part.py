@@ -139,11 +139,15 @@ myRequest.print_future_reference = print_future_reference
 
 
 
-while True:
-    with ColorOutput("green"):
-        print("------------------ en attente pour une modification -------------------")
-    wait_modified(tracked_files)
-    with ColorOutput("green"):
-        print("------------------ go c'est parti -------------------")
-    RunMe(myRequest)
-    Options.reset()
+if tracked_files:
+    while True:
+        with ColorOutput("green"):
+            print("------------------ en attente pour une modification -------------------")
+            print(tracked_files)
+        wait_modified(tracked_files)
+        with ColorOutput("green"):
+            print("------------------ go c'est parti -------------------")
+        RunMe(myRequest)
+        Options.reset()
+
+RunMe(myRequest)
