@@ -143,7 +143,7 @@ if tracked_files:
     while True:
         with ColorOutput("green"):
             print("------------------ en attente pour une modification -------------------")
-            print(tracked_files)
+            print([tracked_file.fp.name for tracked_file in tracked_files])
         wait_modified(tracked_files)
         with ColorOutput("green"):
             print("------------------ go c'est parti -------------------")

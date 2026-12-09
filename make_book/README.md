@@ -11,6 +11,12 @@
 - Voir si il y a une image de nouvelle année sur pepper et carot
 La dernière ici est chouette : https://www.peppercarrot.com/fr/webcomic/ep39_The-Tavern.html
 
+Je crois d'ailleurs que je vais prendre des copies d'écran de supertux à la place.
+
+## vérification
+
+M'assurer que le fichier `trav.tex` n'est pas gité, pas présent et pas inclu.
+
 ## Tester
 
 
