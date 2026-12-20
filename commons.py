@@ -33,7 +33,7 @@ def has_to_be_printed(future_reference):
 
 ok_hash: list[str] = []
 ok_hash.append("9ca63e3c52e8ce586c10664b33418a28d8c5b8c1")
-ok_hash.append("<++>")
+ok_hash.append("fad95f0ff7794ab5304ebf0e4cf01a611b16fdc1")
 ok_hash.append("<++>")
 ok_hash.append("<++>")
 ok_hash.append("<++>")
